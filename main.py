@@ -27,3 +27,12 @@ def delete_column_with_max_element(array):
     index_of_max_element = np.argmax(array)
     row, column = np.unravel_index(index_of_max_element, shape_of_array)
     return np.delete(array, column, axis=1)
+
+
+def input_shape():
+    input_parts = input(
+        "Введите высоту и ширину массива через запятую: ").strip().split(",")
+    if len(input_parts) != 2:
+        raise ValueError("Ошибка. Введите два целых числа через запятую")
+    rows, columns = map(int, input_parts)
+    return rows, columns
