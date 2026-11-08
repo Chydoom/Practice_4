@@ -63,3 +63,12 @@ def get_array(rows, columns):
             print(f"Создан массив: \n"
                   f"{array}")
             return array
+
+        elif way_of_creating == "2":
+            array = np.random.randint(0, 101, size=(rows, columns))
+            print(f"Создан массив: \n"
+                  f"{array}")
+            return array
+
+        else:
+            print("Ошибка. Введите целое число от 1 до 3")
