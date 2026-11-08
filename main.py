@@ -14,3 +14,9 @@ def rows_and_columns_sums(array):
 def count_negative_under_main_diagonal(array):
     new_array = np.tril(array, -1)
     return (new_array < 0).sum()
+
+
+def get_column_with_max_sum(array):
+    sums_of_columns = np.sum(array, axis=0)
+    index_of_max_column = np.argmax(sums_of_columns)
+    return index_of_max_column, array[:, index_of_max_column]
