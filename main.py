@@ -20,3 +20,10 @@ def get_column_with_max_sum(array):
     sums_of_columns = np.sum(array, axis=0)
     index_of_max_column = np.argmax(sums_of_columns)
     return index_of_max_column, array[:, index_of_max_column]
+
+
+def delete_column_with_max_element(array):
+    shape_of_array = array.shape
+    index_of_max_element = np.argmax(array)
+    row, column = np.unravel_index(index_of_max_element, shape_of_array)
+    return np.delete(array, column, axis=1)
