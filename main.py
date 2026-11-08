@@ -72,3 +72,57 @@ def get_array(rows, columns):
 
         else:
             print("Ошибка. Введите целое число от 1 до 3")
+
+
+def run_functions(array):
+    while (function_number := input(
+        f"{'-' * 50}\n"
+        f"Меню выполнения функций\n"
+        f"1. Возведение элементов массива в квадрат\n"
+        f"2. Вычисление суммы элементов каждого столбца и строки\n"
+        f"3. Поиск количества отрицательных элементов ниже главной диагонали\n"
+        f"4. Поиск столбца с наибольшей суммой элементов\n"
+        f"5. Удаление столбца, в котором находится максимальный элемент\n"
+        f"6. Назад\n"
+        f"{'-' * 50}\n"
+    ).strip()) != "6":
+
+        if function_number == "1":
+            print(f"Результат:\n"
+                  f"{square_of_array(array)}")
+            while input("1. Назад\n") != "1":
+                continue
+
+        elif function_number == "2":
+            rows_sum, columns_sum = rows_and_columns_sums(array)
+            for n, row_sum in enumerate(rows_sum):
+                print(f"Сумма строки {n + 1}: {row_sum}")
+            for n, column_sum in enumerate(columns_sum):
+                print(f"Сумма столбца {n + 1}: {column_sum}")
+            while input("1. Назад\n") != "1":
+                continue
+
+        elif function_number == "3":
+            print(f"Результат:\n"
+                  f"Найдено отрицательных элементов ниже главной диагонали:"
+                  f" {count_negative_under_main_diagonal(array)}")
+            while input("1. Назад\n") != "1":
+                continue
+
+        elif function_number == "4":
+            column_number, column = get_column_with_max_sum(array)
+            print(f"Результат:\n"
+                  f"Элементы {column_number + 1}-го столбца"
+                  f" имеют максимальную сумму. Его элементы:\n"
+                  f"{column}")
+            while input("1. Назад\n") != "1":
+                continue
+
+        elif function_number == "5":
+            print(f"Результат:\n"
+                  f"Массив без столбца, содержащего максимальный элемент:\n"
+                  f"{delete_column_with_max_element(array)}")
+            while input("1. Назад\n") != "1":
+                continue
+        else:
+            print("Ошибка. Введите целое число от 1 до 6.")
