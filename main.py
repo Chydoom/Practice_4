@@ -126,3 +126,65 @@ def run_functions(array):
                 continue
         else:
             print("Ошибка. Введите целое число от 1 до 6.")
+
+
+def run_menu():
+    rows, columns = 0, 0
+    array = None
+
+    while (user_input := input(
+        f"{'-' * 50}\n"
+        f"Меню\n"
+        f"1. Ввод размера массива\n"
+        f"2. Создание массива\n"
+        f"3. Просмотр созданного массива\n"
+        f"4. Выполнение функций\n"
+        f"5. Выход\n"
+        f"{'-' * 50}\n"
+    ).strip()) != "5":
+
+        if user_input == "1":
+            try:
+                new_rows, new_columns = input_shape()
+                if new_rows <= 0 or new_columns <= 0:
+                    raise ValueError(
+                        "Количество строк и столбцов должно быть больше 0"
+                    )
+                rows, columns = new_rows, new_columns
+                print(f"Введена размерность массива: {rows} x {columns}")
+            except ValueError as e:
+                print(e)
+
+        elif user_input == "2":
+            if rows == 0 or columns == 0:
+                print("Размерность массива не введена.")
+            else:
+                new_array = get_array(rows, columns)
+                if new_array is not None:
+                    array = new_array
+                else:
+                    print("Создание нового массива отменено.")
+
+        elif user_input == "3":
+            if array is not None:
+                print(f"Текущий массив: \n"
+                      f"{array}")
+            else:
+                print("Нет созданного массива.")
+
+        elif user_input == "4":
+            if array is not None:
+                run_functions(array)
+            else:
+                print("Нет созданного массива.")
+
+        else:
+            print("Ошибка. Введите целое число от 1 до 5")
+
+
+def main():
+    run_menu()
+
+
+if __name__ == "__main__":
+    main()
