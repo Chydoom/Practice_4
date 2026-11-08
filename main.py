@@ -3,3 +3,9 @@ import numpy as np
 
 def square_of_array(array):
     return array ** 2
+
+
+def rows_and_columns_sums(array):
+    sums_of_rows = np.sum(array, axis=1)
+    sums_of_columns = np.sum(array, axis=0)
+    return sums_of_rows, sums_of_columns
